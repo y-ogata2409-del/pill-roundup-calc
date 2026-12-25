@@ -4,9 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>10円切り上げ 最適錠数計算ツール</title>
-    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter & Noto Sans JP -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -32,7 +30,6 @@
         }
     </script>
     <style>
-        /* 数値入力のスピンボタンを見やすく調整・タブ等のスムーズなトランジション */
         body {
             background-color: #f8fafc;
             color: #1e293b;
@@ -50,7 +47,6 @@
         .tab-inactive:hover {
             background-color: #e2e8f0;
         }
-        /* テーブルのスクロールバーをすっきりさせる */
         .custom-scrollbar::-webkit-scrollbar {
             height: 6px;
             width: 6px;
@@ -70,12 +66,10 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
-
     <!-- ヘッダー -->
     <header class="bg-white border-b border-slate-200 sticky top-0 z-20 shadow-sm">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
             <div class="flex items-center space-x-3">
-                <!-- 薬・カプセルをイメージしたSVGアイコン -->
                 <div class="w-10 h-10 rounded-xl bg-teal-600 text-white flex items-center justify-center shadow-sm flex-shrink-0">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
@@ -92,10 +86,8 @@
         </div>
     </header>
 
-
     <!-- メインコンテンツ -->
     <main class="flex-grow max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
-
 
         <!-- 入力フォームカード -->
         <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
@@ -105,45 +97,39 @@
                 </svg>
                 計算条件の設定
             </h2>
-            
+
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <!-- 1錠あたりの値段 -->
                 <div>
                     <label for="unitPrice" class="block text-xs font-semibold text-slate-600 mb-1.5">
                         1錠あたりの値段 (円)
                     </label>
                     <div class="relative">
-                        <input type="number" id="unitPrice" value="10.8" step="0.1" min="0.001"
+                        <input type="number" id="unitPrice" value="10.8" step="0.1" min="0"
                             class="w-full pl-3 pr-8 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-base font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500 focus:bg-white transition-all">
                         <span class="absolute right-3 top-1/2 -translate-y-1/2 text-sm text-slate-400 font-medium">円</span>
                     </div>
                 </div>
 
-
-                <!-- 切り上げ単位 -->
                 <div>
                     <label for="roundUnit" class="block text-xs font-semibold text-slate-600 mb-1.5">
                         切り上げ単位 (円)
                     </label>
                     <div class="relative">
-                        <input type="number" id="roundUnit" value="10" step="1" min="1"
+                        <input type="number" id="roundUnit" value="10" step="1" min="0"
                             class="w-full pl-3 pr-8 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-base font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500 focus:bg-white transition-all">
                         <span class="absolute right-3 top-1/2 -translate-y-1/2 text-sm text-slate-400 font-medium">円</span>
                     </div>
                 </div>
 
-
-                <!-- 探索する最大錠数 -->
                 <div>
                     <label for="maxQty" class="block text-xs font-semibold text-slate-600 mb-1.5">
                         探索する最大錠数
                     </label>
                     <div class="relative">
-                        <input type="number" id="maxQty" value="100" step="10" min="1" max="10000"
+                        <input type="number" id="maxQty" value="100" step="10" min="0" max="10000"
                             class="w-full pl-3 pr-8 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-base font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500 focus:bg-white transition-all">
                         <span class="absolute right-3 top-1/2 -translate-y-1/2 text-sm text-slate-400 font-medium">錠</span>
                     </div>
-                    <!-- クイック選択ボタン -->
                     <div class="flex gap-1.5 mt-1.5">
                         <button type="button" data-max="30" class="quick-max text-[11px] px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-slate-600 transition-colors">30</button>
                         <button type="button" data-max="50" class="quick-max text-[11px] px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-slate-600 transition-colors">50</button>
@@ -152,22 +138,18 @@
                     </div>
                 </div>
 
-
-                <!-- 許容する損（差額）の上限 -->
                 <div>
                     <label for="maxLoss" class="block text-xs font-semibold text-slate-600 mb-1.5">
                         許容する損（差額）の上限
                     </label>
                     <div class="relative">
-                        <input type="number" id="maxLoss" value="3.0" step="0.5" min="0"
+                        <input type="number" id="maxLoss" value="3.0" step="0.1" min="0"
                             class="w-full pl-3 pr-8 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-base font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500 focus:bg-white transition-all">
                         <span class="absolute right-3 top-1/2 -translate-y-1/2 text-sm text-slate-400 font-medium">円</span>
                     </div>
                 </div>
             </div>
 
-
-            <!-- エラーメッセージ表示用 -->
             <div id="errorBanner" class="hidden mt-4 p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm flex items-center gap-2">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 flex-shrink-0" viewBox="0 0 20 20" fill="currentColor">
                     <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
@@ -176,8 +158,7 @@
             </div>
         </section>
 
-
-        <!-- ハイライトカード（損0円になる最小の錠数） -->
+        <!-- ハイライトカード -->
         <section id="highlightCard" class="bg-gradient-to-br from-teal-600 to-emerald-600 rounded-2xl shadow-md text-white p-6 transition-all">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
@@ -195,14 +176,13 @@
                     </p>
                 </div>
                 <div class="bg-white/15 backdrop-blur-sm rounded-xl p-4 sm:text-right border border-white/20 flex-shrink-0">
-                    <div class="text-xs text-teal-100 font-medium">100錠内の損0円パターン</div>
+                    <div id="zeroCountLabel" class="text-xs text-teal-100 font-medium">100錠内の損0円パターン</div>
                     <div id="zeroCountBadge" class="text-2xl font-bold mt-0.5">4件</div>
                 </div>
             </div>
         </section>
 
-
-        <!-- おすすめ候補エリア（許容範囲内） -->
+        <!-- おすすめ候補エリア -->
         <section class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
             <div class="p-5 sm:px-6 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
@@ -217,7 +197,7 @@
                     30錠以下のみに絞る
                 </label>
             </div>
-            
+
             <div class="overflow-x-auto custom-scrollbar">
                 <table class="w-full text-left border-collapse">
                     <thead>
@@ -228,9 +208,7 @@
                             <th class="py-3 px-4 sm:px-6 text-right">損（差額）</th>
                         </tr>
                     </thead>
-                    <tbody id="recommendedTbody" class="divide-y divide-slate-100 text-sm">
-                        <!-- JSで動的に生成 -->
-                    </tbody>
+                    <tbody id="recommendedTbody" class="divide-y divide-slate-100 text-sm"></tbody>
                 </table>
             </div>
             <div id="recommendedEmpty" class="hidden p-8 text-center text-sm text-slate-500">
@@ -238,15 +216,13 @@
             </div>
         </section>
 
-
         <!-- 全錠数一覧タブエリア -->
         <section class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
             <div class="p-4 sm:px-6 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <h2 class="text-base font-bold text-slate-800">
                     全錠数一覧 <span id="allCountLabel" class="text-xs font-normal text-slate-500 ml-1">(1〜100錠)</span>
                 </h2>
-                
-                <!-- 表示切替タブ -->
+
                 <div class="inline-flex bg-slate-100 p-1 rounded-xl self-start sm:self-auto" role="tablist">
                     <button type="button" data-tab="lossAsc" class="view-tab tab-active text-xs font-semibold px-3 py-1.5 rounded-lg transition-all">
                         差額が小さい順
@@ -260,8 +236,6 @@
                 </div>
             </div>
 
-
-            <!-- 凡例 -->
             <div class="px-4 sm:px-6 py-2 bg-slate-50/70 border-b border-slate-100 flex flex-wrap gap-4 text-[11px] font-medium text-slate-600">
                 <span class="inline-flex items-center gap-1.5">
                     <span class="w-3 h-3 rounded bg-emerald-100 border border-emerald-300"></span> 損 0円（ぴったり）
@@ -274,7 +248,6 @@
                 </span>
             </div>
 
-
             <div class="max-h-96 overflow-y-auto overflow-x-auto custom-scrollbar">
                 <table class="w-full text-left border-collapse">
                     <thead class="sticky top-0 bg-slate-50 shadow-sm z-10">
@@ -285,9 +258,7 @@
                             <th class="py-3 px-4 sm:px-6 text-right">損（差額）</th>
                         </tr>
                     </thead>
-                    <tbody id="allTbody" class="divide-y divide-slate-100 text-sm">
-                        <!-- JSで動的に生成 -->
-                    </tbody>
+                    <tbody id="allTbody" class="divide-y divide-slate-100 text-sm"></tbody>
                 </table>
             </div>
             <div id="allEmpty" class="hidden p-8 text-center text-sm text-slate-500">
@@ -295,148 +266,93 @@
             </div>
         </section>
 
-
     </main>
-
 
     <!-- フッター -->
     <footer class="bg-white border-t border-slate-200 py-5 mt-8">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center text-xs text-slate-500 space-y-1">
-            <p>※ JavaScriptの浮動小数点誤差を防ぐため、入力値を整数化して正確に計算しています。</p>
+            <p>※ 浮動小数点誤差を防ぐため、入力文字列を正規化して整数化（BigInt）したうえで計算しています。</p>
             <p>10円切り上げ 最適錠数計算ツール</p>
         </div>
     </footer>
 
-
     <script>
-        /**
-         * アプリケーションの状態管理
-         */
-        const state = {
+        const INITIAL_STATE = {
             unitPriceStr: '10.8',
             roundUnitStr: '10',
             maxQty: 100,
             maxLossStr: '3.0',
-            currentTab: 'lossAsc', // 'lossAsc' | 'qtyAsc' | 'zeroOnly'
-            filterUnder30: true,
+            currentTab: 'lossAsc',
+            filterUnder30: true
+        };
+
+        const state = {
+            ...INITIAL_STATE,
             results: []
         };
 
-
-        /**
-         * 小数点以下を含む数値文字列から、整数化するための桁数（スケール）と整数値を返す
-         * 例: "10.8" -> { intVal: 108, decimals: 1 }
-         */
-        function parseDecimalToInt(valStr) {
-            const cleanStr = String(valStr).trim();
-            if (!cleanStr || isNaN(Number(cleanStr))) {
+        function parseDecimalToBigInt(rawStr) {
+            const trimmed = String(rawStr).trim();
+            if (!trimmed || !/^[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?$/.test(trimmed)) {
                 return null;
             }
-            // 指数表記対策（念のため）
-            const num = Number(cleanStr);
-            if (!isFinite(num) || num < 0) return null;
 
+            let sign = 1n;
+            let str = trimmed;
+            if (str.startsWith('-')) {
+                sign = -1n;
+                str = str.slice(1);
+            } else if (str.startsWith('+')) {
+                str = str.slice(1);
+            }
 
-            const parts = cleanStr.split('.');
-            const decimals = parts.length > 1 ? parts[1].length : 0;
-            const factor = Math.pow(10, decimals);
-            const intVal = Math.round(num * factor);
+            let exp = 0;
+            const expSplit = str.split(/[eE]/);
+            str = expSplit[0];
+            if (expSplit.length > 1) {
+                exp = parseInt(expSplit[1], 10);
+                if (!Number.isFinite(exp)) return null;
+            }
+
+            const parts = str.split('.');
+            const intPart = parts[0] || '0';
+            const fracPart = parts[1] || '';
+            const digits = (intPart + fracPart).replace(/^0+/, '') || '0';
+            let decimals = fracPart.length - exp;
+
+            let scaledDigits = digits;
+            if (decimals < 0) {
+                scaledDigits = digits + '0'.repeat(-decimals);
+                decimals = 0;
+            }
+
+            while (decimals > 0 && scaledDigits.endsWith('0')) {
+                scaledDigits = scaledDigits.slice(0, -1);
+                decimals--;
+            }
+
+            const intVal = sign * BigInt(scaledDigits);
             return { intVal, decimals };
         }
 
-
-        /**
-         * 整数値を指定した小数桁数でフォーマットして文字列にする（余分な末尾の0は適宜残すか整える）
-         */
-        function formatScaledInt(intVal, decimals, forceFixed = null) {
-            const factor = Math.pow(10, decimals);
-            const value = intVal / factor;
-            if (forceFixed !== null) {
-                return value.toFixed(forceFixed);
-            }
-            return decimals > 0 ? value.toFixed(decimals) : value.toString();
+        function pow10BigInt(exp) {
+            return 10n ** BigInt(exp);
         }
 
+        function formatScaledBigInt(intVal, decimals, minDecimals = 0) {
+            const negative = intVal < 0n;
+            const absVal = negative ? -intVal : intVal;
+            const scale = pow10BigInt(decimals);
+            const whole = absVal / scale;
+            const frac = absVal % scale;
 
-        /**
-         * メイン計算処理（完全整数演算）
-         */
-        function calculateAll() {
-            const errorBanner = document.getElementById('errorBanner');
-            const errorText = document.getElementById('errorText');
-
-
-            const unitParsed = parseDecimalToInt(state.unitPriceStr);
-            const roundParsed = parseDecimalToInt(state.roundUnitStr);
-            const lossParsed = parseDecimalToInt(state.maxLossStr);
-            const maxQty = parseInt(state.maxQty, 10);
-
-
-            // バリデーション
-            if (!unitParsed || unitParsed.intVal <= 0) {
-                showError('1錠あたりの値段は 0 より大きい数値を入力してください。');
-                return false;
+            let fracStr = decimals > 0 ? frac.toString().padStart(decimals, '0') : '';
+            if (minDecimals > fracStr.length) {
+                fracStr = fracStr.padEnd(minDecimals, '0');
             }
-            if (!roundParsed || roundParsed.intVal <= 0) {
-                showError('切り上げ単位は 0 より大きい数値を入力してください。');
-                return false;
-            }
-            if (!lossParsed || lossParsed.intVal < 0) {
-                showError('許容する損（差額）の上限は 0 以上の数値を入力してください。');
-                return false;
-            }
-            if (isNaN(maxQty) || maxQty < 1 || maxQty > 10000) {
-                showError('探索する最大錠数は 1 〜 10,000 の範囲で入力してください。');
-                return false;
-            }
-
-
-            errorBanner.classList.add('hidden');
-
-
-            // 共通の小数点桁数（スケール）を決定してすべて整数化
-            const maxDecimals = Math.max(unitParsed.decimals, roundParsed.decimals, lossParsed.decimals);
-            const scaleFactor = Math.pow(10, maxDecimals);
-
-
-            const unitInt = unitParsed.intVal * Math.pow(10, maxDecimals - unitParsed.decimals);
-            const roundInt = roundParsed.intVal * Math.pow(10, maxDecimals - roundParsed.decimals);
-            const maxLossInt = lossParsed.intVal * Math.pow(10, maxDecimals - lossParsed.decimals);
-
-
-            const results = [];
-            for (let qty = 1; qty <= maxQty; qty++) {
-                // 実際の金額（整数化）
-                const actualInt = unitInt * qty;
-                // 切り上げ後の支払額（整数演算での切り上げ）
-                // Math.ceil(a / b) = Math.floor((a + b - 1) / b)
-                const paidInt = Math.floor((actualInt + roundInt - 1) / roundInt) * roundInt;
-                // 差額（損）
-                const lossInt = paidInt - actualInt;
-
-
-                results.push({
-                    qty,
-                    actualInt,
-                    paidInt,
-                    lossInt,
-                    isZero: lossInt === 0,
-                    isWithinTol: lossInt <= maxLossInt,
-                    decimals: maxDecimals,
-                    // 表示用文字列
-                    actualStr: formatScaledInt(actualInt, maxDecimals, Math.max(1, maxDecimals)),
-                    paidStr: formatScaledInt(paidInt, maxDecimals, roundParsed.decimals > 0 ? roundParsed.decimals : 0),
-                    lossStr: formatScaledInt(lossInt, maxDecimals, Math.max(1, maxDecimals))
-                });
-            }
-
-
-            state.results = results;
-            state.maxDecimals = maxDecimals;
-            state.maxLossInt = maxLossInt;
-            return true;
+            const prefix = negative ? '-' : '';
+            return fracStr.length > 0 ? `${prefix}${whole}.${fracStr}` : `${prefix}${whole}`;
         }
-
 
         function showError(msg) {
             const errorBanner = document.getElementById('errorBanner');
@@ -445,34 +361,81 @@
             errorBanner.classList.remove('hidden');
         }
 
+        function calculateAll() {
+            const errorBanner = document.getElementById('errorBanner');
 
-        /**
-         * UIの描画更新
-         */
+            const unitParsed = parseDecimalToBigInt(state.unitPriceStr);
+            const roundParsed = parseDecimalToBigInt(state.roundUnitStr);
+            const lossParsed = parseDecimalToBigInt(state.maxLossStr);
+            const maxQty = Number(state.maxQty);
+
+            if (!unitParsed || unitParsed.intVal <= 0n) {
+                showError('1錠あたりの値段は 0 より大きい数値を入力してください。');
+                return false;
+            }
+            if (!roundParsed || roundParsed.intVal <= 0n) {
+                showError('切り上げ単位は 0 より大きい数値を入力してください。');
+                return false;
+            }
+            if (!lossParsed || lossParsed.intVal < 0n) {
+                showError('許容する損（差額）の上限は 0 以上の数値を入力してください。');
+                return false;
+            }
+            if (!Number.isInteger(maxQty) || maxQty < 1 || maxQty > 10000) {
+                showError('探索する最大錠数は 1 〜 10,000 の整数で入力してください。');
+                return false;
+            }
+
+            errorBanner.classList.add('hidden');
+
+            const maxDecimals = Math.max(unitParsed.decimals, roundParsed.decimals, lossParsed.decimals);
+            const unitInt = unitParsed.intVal * pow10BigInt(maxDecimals - unitParsed.decimals);
+            const roundInt = roundParsed.intVal * pow10BigInt(maxDecimals - roundParsed.decimals);
+            const maxLossInt = lossParsed.intVal * pow10BigInt(maxDecimals - lossParsed.decimals);
+
+            const results = [];
+            for (let qty = 1; qty <= maxQty; qty++) {
+                const actualInt = unitInt * BigInt(qty);
+                const paidInt = ((actualInt + roundInt - 1n) / roundInt) * roundInt;
+                const lossInt = paidInt - actualInt;
+
+                results.push({
+                    qty,
+                    actualInt,
+                    paidInt,
+                    lossInt,
+                    isZero: lossInt === 0n,
+                    isWithinTol: lossInt <= maxLossInt,
+                    actualStr: formatScaledBigInt(actualInt, maxDecimals, Math.min(1, maxDecimals)),
+                    paidStr: formatScaledBigInt(paidInt, maxDecimals, 0),
+                    lossStr: formatScaledBigInt(lossInt, maxDecimals, Math.min(1, maxDecimals))
+                });
+            }
+
+            state.results = results;
+            return true;
+        }
+
         function render() {
             const results = state.results;
-            const maxQty = state.maxQty;
+            const maxQty = Number(state.maxQty);
 
-
-            // ラベル更新
-            document.getElementById('tolLabel').textContent = state.maxLossStr;
+            document.getElementById('tolLabel').textContent = state.maxLossStr || '0';
             document.getElementById('allCountLabel').textContent = `(1〜${maxQty}錠)`;
+            document.getElementById('zeroCountLabel').textContent = `${maxQty}錠内の損0円パターン`;
 
-
-            // 1. ハイライトカード（損0円になる最小の錠数）
+            // 1. ハイライトカード
             const zeroList = results.filter(r => r.isZero);
             const highlightCard = document.getElementById('highlightCard');
             const bestQtyTitle = document.getElementById('bestQtyTitle');
             const bestQtySub = document.getElementById('bestQtySub');
             const zeroCountBadge = document.getElementById('zeroCountBadge');
 
-
             if (zeroList.length > 0) {
                 highlightCard.className = 'bg-gradient-to-br from-teal-600 to-emerald-600 rounded-2xl shadow-md text-white p-6 transition-all';
                 const minZero = zeroList[0];
                 bestQtyTitle.innerHTML = `${minZero.qty}錠 <span class="text-lg sm:text-xl font-medium opacity-90">= ${minZero.paidStr}円</span>`;
-                
-                // 倍数の例を最大4つまで表示
+
                 const multiples = zeroList.slice(1, 5).map(r => `${r.qty}錠`).join('、');
                 if (multiples) {
                     bestQtySub.textContent = `倍数（${multiples}${zeroList.length > 5 ? '…' : ''}）でも端数ゼロで支払えます。`;
@@ -483,73 +446,69 @@
             } else {
                 highlightCard.className = 'bg-gradient-to-br from-slate-600 to-slate-700 rounded-2xl shadow-md text-white p-6 transition-all';
                 bestQtyTitle.innerHTML = `該当なし <span class="text-base sm:text-lg font-medium opacity-90">（${maxQty}錠以内）</span>`;
-                bestQtySub.textContent = `探索する最大錠数を増やすか、下のおすすめ候補（許容差額以内）を参考にしてください。`;
-                zeroCountBadge.textContent = `0件`;
+                bestQtySub.textContent = '探索する最大錠数を増やすか、下のおすすめ候補（許容差額以内）を参考にしてください。';
+                zeroCountBadge.textContent = '0件';
             }
-
 
             // 2. おすすめ候補テーブル
             let recommended = results.filter(r => r.isWithinTol);
             if (state.filterUnder30) {
                 recommended = recommended.filter(r => r.qty <= 30);
             }
-            // 差額が小さい順 -> 錠数が少ない順
-            recommended.sort((a, b) => a.lossInt - b.lossInt || a.qty - b.qty);
-
+            recommended.sort((a, b) => (a.lossInt < b.lossInt ? -1 : a.lossInt > b.lossInt ? 1 : a.qty - b.qty));
 
             const recTbody = document.getElementById('recommendedTbody');
             const recEmpty = document.getElementById('recommendedEmpty');
             recTbody.innerHTML = '';
 
-
             if (recommended.length === 0) {
                 recEmpty.classList.remove('hidden');
             } else {
                 recEmpty.classList.add('hidden');
-                // 見やすいように最大30件まで表示
-                const displayRec = recommended.slice(0, 30);
-                displayRec.forEach(item => {
+                const fragment = document.createDocumentFragment();
+                recommended.slice(0, 30).forEach(item => {
                     const tr = document.createElement('tr');
-                    const rowClass = item.isZero 
-                        ? 'bg-emerald-50 hover:bg-emerald-100/70 transition-colors' 
+                    tr.className = item.isZero
+                        ? 'bg-emerald-50 hover:bg-emerald-100/70 transition-colors'
                         : 'bg-sky-50/40 hover:bg-sky-50 transition-colors';
-                    tr.className = rowClass;
-
 
                     const badgeHtml = item.isZero
-                        ? `<span class="ml-2 inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-700 border border-emerald-200">ぴったり</span>`
+                        ? '<span class="ml-2 inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-700 border border-emerald-200">ぴったり</span>'
                         : '';
 
+                    const tdQty = document.createElement('td');
+                    tdQty.className = 'py-3 px-4 sm:px-6 font-bold text-slate-800 whitespace-nowrap';
+                    tdQty.innerHTML = `${item.qty}錠${badgeHtml}`;
 
-                    tr.innerHTML = `
-                        <td class="py-3 px-4 sm:px-6 font-bold text-slate-800 whitespace-nowrap">
-                            ${item.qty}錠${badgeHtml}
-                        </td>
-                        <td class="py-3 px-4 text-right text-slate-600 tabular-nums whitespace-nowrap">${item.actualStr}円</td>
-                        <td class="py-3 px-4 text-right font-semibold text-slate-800 tabular-nums whitespace-nowrap">${item.paidStr}円</td>
-                        <td class="py-3 px-4 sm:px-6 text-right font-bold tabular-nums whitespace-nowrap ${item.isZero ? 'text-emerald-600' : 'text-sky-700'}">
-                            ${item.isZero ? '0円' : `+${item.lossStr}円`}
-                        </td>
-                    `;
-                    recTbody.appendChild(tr);
+                    const tdActual = document.createElement('td');
+                    tdActual.className = 'py-3 px-4 text-right text-slate-600 tabular-nums whitespace-nowrap';
+                    tdActual.textContent = `${item.actualStr}円`;
+
+                    const tdPaid = document.createElement('td');
+                    tdPaid.className = 'py-3 px-4 text-right font-semibold text-slate-800 tabular-nums whitespace-nowrap';
+                    tdPaid.textContent = `${item.paidStr}円`;
+
+                    const tdLoss = document.createElement('td');
+                    tdLoss.className = `py-3 px-4 sm:px-6 text-right font-bold tabular-nums whitespace-nowrap ${item.isZero ? 'text-emerald-600' : 'text-sky-700'}`;
+                    tdLoss.textContent = item.isZero ? '0円' : `+${item.lossStr}円`;
+
+                    tr.append(tdQty, tdActual, tdPaid, tdLoss);
+                    fragment.appendChild(tr);
                 });
+                recTbody.appendChild(fragment);
             }
-
 
             // 3. 全錠数一覧テーブル
             let listData = [...results];
             if (state.currentTab === 'lossAsc') {
-                listData.sort((a, b) => a.lossInt - b.lossInt || a.qty - b.qty);
+                listData.sort((a, b) => (a.lossInt < b.lossInt ? -1 : a.lossInt > b.lossInt ? 1 : a.qty - b.qty));
             } else if (state.currentTab === 'zeroOnly') {
                 listData = listData.filter(r => r.isZero);
             }
-            // 'qtyAsc' はすでに錠数順
-
 
             const allTbody = document.getElementById('allTbody');
             const allEmpty = document.getElementById('allEmpty');
             allTbody.innerHTML = '';
-
 
             if (listData.length === 0) {
                 allEmpty.classList.remove('hidden');
@@ -566,35 +525,54 @@
                         tr.className = 'hover:bg-slate-50 transition-colors';
                     }
 
+                    const tdQty = document.createElement('td');
+                    tdQty.className = 'py-2.5 px-4 sm:px-6 font-semibold text-slate-800 whitespace-nowrap';
+                    tdQty.textContent = `${item.qty}錠`;
 
-                    tr.innerHTML = `
-                        <td class="py-2.5 px-4 sm:px-6 font-semibold text-slate-800 whitespace-nowrap">${item.qty}錠</td>
-                        <td class="py-2.5 px-4 text-right text-slate-600 tabular-nums whitespace-nowrap">${item.actualStr}円</td>
-                        <td class="py-2.5 px-4 text-right font-medium text-slate-800 tabular-nums whitespace-nowrap">${item.paidStr}円</td>
-                        <td class="py-2.5 px-4 sm:px-6 text-right font-semibold tabular-nums whitespace-nowrap ${item.isZero ? 'text-emerald-600' : (item.isWithinTol ? 'text-sky-700' : 'text-slate-500')}">
-                            ${item.isZero ? '0円' : `+${item.lossStr}円`}
-                        </td>
-                    `;
+                    const tdActual = document.createElement('td');
+                    tdActual.className = 'py-2.5 px-4 text-right text-slate-600 tabular-nums whitespace-nowrap';
+                    tdActual.textContent = `${item.actualStr}円`;
+
+                    const tdPaid = document.createElement('td');
+                    tdPaid.className = 'py-2.5 px-4 text-right font-medium text-slate-800 tabular-nums whitespace-nowrap';
+                    tdPaid.textContent = `${item.paidStr}円`;
+
+                    const tdLoss = document.createElement('td');
+                    tdLoss.className = `py-2.5 px-4 sm:px-6 text-right font-semibold tabular-nums whitespace-nowrap ${item.isZero ? 'text-emerald-600' : (item.isWithinTol ? 'text-sky-700' : 'text-slate-500')}`;
+                    tdLoss.textContent = item.isZero ? '0円' : `+${item.lossStr}円`;
+
+                    tr.append(tdQty, tdActual, tdPaid, tdLoss);
                     fragment.appendChild(tr);
                 });
                 allTbody.appendChild(fragment);
             }
         }
 
-
-        /**
-         * 計算と描画をまとめて実行
-         */
         function update() {
             if (calculateAll()) {
                 render();
             }
         }
 
+        function attachWheelStep(inputEl, stateKey, decimals = 0, minVal = 0, maxVal = Infinity) {
+            inputEl.addEventListener('wheel', (e) => {
+                if (document.activeElement !== inputEl) return;
+                e.preventDefault();
 
-        /**
-         * イベントリスナーの登録
-         */
+                const step = parseFloat(inputEl.step) || 1;
+                const current = parseFloat(inputEl.value);
+                if (!Number.isFinite(current)) return;
+
+                const delta = e.deltaY < 0 ? step : -step;
+                const next = Math.min(maxVal, Math.max(minVal, current + delta));
+                const formatted = decimals > 0 ? next.toFixed(decimals) : String(Math.round(next));
+
+                inputEl.value = formatted;
+                state[stateKey] = decimals > 0 ? formatted : Number(formatted);
+                update();
+            }, { passive: false });
+        }
+
         document.addEventListener('DOMContentLoaded', () => {
             const unitPriceInput = document.getElementById('unitPrice');
             const roundUnitInput = document.getElementById('roundUnit');
@@ -603,8 +581,11 @@
             const filterUnder30Checkbox = document.getElementById('filterUnder30');
             const resetBtn = document.getElementById('resetBtn');
 
+            attachWheelStep(unitPriceInput, 'unitPriceStr', 1, 0.1, Infinity);
+            attachWheelStep(roundUnitInput, 'roundUnitStr', 0, 1, Infinity);
+            attachWheelStep(maxQtyInput, 'maxQty', 0, 10, 10000);
+            attachWheelStep(maxLossInput, 'maxLossStr', 1, 0, Infinity);
 
-            // 入力変更時のリアルタイム再計算
             unitPriceInput.addEventListener('input', (e) => {
                 state.unitPriceStr = e.target.value;
                 update();
@@ -626,8 +607,6 @@
                 render();
             });
 
-
-            // 最大錠数のクイックボタン
             document.querySelectorAll('.quick-max').forEach(btn => {
                 btn.addEventListener('click', () => {
                     const val = btn.getAttribute('data-max');
@@ -637,8 +616,6 @@
                 });
             });
 
-
-            // タブ切り替え
             const tabs = document.querySelectorAll('.view-tab');
             tabs.forEach(tab => {
                 tab.addEventListener('click', () => {
@@ -653,26 +630,22 @@
                 });
             });
 
-
-            // 初期値に戻すボタン
             resetBtn.addEventListener('click', () => {
-                state.unitPriceStr = '10.8';
-                state.roundUnitStr = '10';
-                state.maxQty = 100;
-                state.maxLossStr = '3.0';
-                state.filterUnder30 = true;
+                Object.assign(state, INITIAL_STATE);
+                unitPriceInput.value = INITIAL_STATE.unitPriceStr;
+                roundUnitInput.value = INITIAL_STATE.roundUnitStr;
+                maxQtyInput.value = INITIAL_STATE.maxQty;
+                maxLossInput.value = INITIAL_STATE.maxLossStr;
+                filterUnder30Checkbox.checked = INITIAL_STATE.filterUnder30;
 
-
-                unitPriceInput.value = '10.8';
-                roundUnitInput.value = '10';
-                maxQtyInput.value = '100';
-                maxLossInput.value = '3.0';
-                filterUnder30Checkbox.checked = true;
+                tabs.forEach(t => {
+                    const isActive = t.getAttribute('data-tab') === INITIAL_STATE.currentTab;
+                    t.classList.toggle('tab-active', isActive);
+                    t.classList.toggle('tab-inactive', !isActive);
+                });
                 update();
             });
 
-
-            // 初回実行
             update();
         });
     </script>
